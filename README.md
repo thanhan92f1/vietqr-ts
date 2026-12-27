@@ -7,7 +7,8 @@ transfer network. A VietQR code is an EMVCo *Merchant-Presented Mode* QR
 payload (EMV QRCPS-MPM) with a NAPAS-specific account template. This library
 builds and parses that text payload; it does not draw QR images.
 
-* Zero runtime dependencies, about 6 kB minified.
+* Zero runtime dependencies; the minified bundle is about 18 kB including the
+  bank table.
 * Works in browsers, Node.js 18+, Deno and Bun. Ships ESM, CommonJS, type
   definitions and a minified IIFE bundle (`window.VietQR`).
 * `decode()` never throws on bad input: it returns everything it could read
