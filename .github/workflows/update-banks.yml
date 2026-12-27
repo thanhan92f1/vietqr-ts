@@ -4,10 +4,18 @@ on:
   schedule:
     - cron: "17 3 1 * *"
   workflow_dispatch:
+    inputs:
+      force:
+        description: Push the branch and open the issue even when nothing changed (to test the workflow)
+        type: boolean
+        default: false
 
+# The workflow never opens or approves pull requests itself: it pushes a
+# data/banks-YYYYMM branch and opens an issue, and a maintainer opens the PR
+# (which then runs CI normally).
 permissions:
   contents: write
-  pull-requests: write
+  issues: write
 
 jobs:
   update:
@@ -23,27 +31,51 @@ jobs:
         run: npm run update-banks | tee update-banks.log
       - name: Make sure the regenerated table passes the tests
         run: npm test
-      - name: Prepare the pull request body
+      - name: Push a data branch and open an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ inputs.force && 'true' || 'false' }}
         run: |
+          set -euo pipefail
+          if git diff --quiet -- src/banks-data.json README.md && [ "$FORCE" != "true" ]; then
+            echo "Bank table unchanged; nothing to do."
+            exit 0
+          fi
+          branch="data/banks-$(date -u +%Y%m)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git stash push --include-untracked -- src/banks-data.json README.md || true
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            git fetch origin "$branch"
+            git checkout -B "$branch" FETCH_HEAD
+          else
+            git checkout -B "$branch"
+          fi
+          if git stash list | grep -q .; then
+            git checkout stash@{0} -- src/banks-data.json README.md
+            git stash drop
+          fi
+          if ! git diff --quiet -- src/banks-data.json README.md; then
+            git add src/banks-data.json README.md
+            git commit -m "Update the bank table from the public VietQR list"
+          fi
+          git push origin "HEAD:refs/heads/$branch"
+          compare="https://github.com/${GITHUB_REPOSITORY}/compare/main...${branch}?expand=1"
+          title="Bank table update available ($branch)"
           {
-            echo "Regenerated \`src/banks-data.json\` from https://api.vietqr.io/v2/banks."
+            echo "The scheduled job regenerated \`src/banks-data.json\` from https://api.vietqr.io/v2/banks"
+            echo "and pushed it to the branch \`$branch\` (tests passed on the regenerated table)."
+            echo
+            echo "Review and open a pull request: $compare"
+            echo "Remember to add a CHANGELOG entry before merging."
             echo
             echo '```'
             cat update-banks.log
             echo '```'
-            echo
-            echo "Pull requests opened with the workflow token do not start CI on their own:"
-            echo "close and reopen this pull request (or push to it) to run the checks, and add"
-            echo "a CHANGELOG entry before merging."
-          } > pr-body.md
-          rm update-banks.log
-      - uses: peter-evans/create-pull-request@v7
-        with:
-          branch: wip/update-banks
-          delete-branch: true
-          add-paths: |
-            src/banks-data.json
-            README.md
-          commit-message: Update the bank table from the public VietQR list
-          title: Update the bank table from the public VietQR list
-          body-path: pr-body.md
+          } > issue-body.md
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body-file issue-body.md
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file issue-body.md
+          fi
