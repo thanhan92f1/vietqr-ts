@@ -1,0 +1,23 @@
+# Temporary: regenerates the bank table on this wip branch so the result can be reviewed.
+name: Bank table preview
+
+on:
+  push:
+    branches: ["wip/banks-sync"]
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node scripts/update-banks.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: banks-data
+          path: src/banks-data.json
