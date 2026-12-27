@@ -24,14 +24,14 @@ const ACCOUNT_PATTERN = new RegExp(`^[0-9A-Za-z]{1,${MAX_ACCOUNT_NUMBER}}$`);
 const CARD_PATTERN = new RegExp(`^[0-9]{1,${MAX_ACCOUNT_NUMBER}}$`);
 
 /** Additional data sub-fields the encoder writes, in ID order. */
-const ADDITIONAL_FIELDS: readonly AdditionalDataKey[] = [
+const ADDITIONAL_FIELDS = [
   'billNumber',
   'storeLabel',
   'referenceLabel',
   'customerLabel',
   'terminalLabel',
   'purpose',
-];
+] as const satisfies readonly AdditionalDataKey[];
 
 /**
  * Builds a VietQR payload string (EMV QRCPS merchant-presented mode, NAPAS 247
