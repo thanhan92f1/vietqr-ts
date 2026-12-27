@@ -1,0 +1,70 @@
+{
+  "name": "vietqr-ts",
+  "version": "0.1.0",
+  "description": "Encode, decode and validate VietQR (EMVCo MPM, NAPAS 247) payment strings. Zero dependencies.",
+  "keywords": [
+    "vietqr",
+    "napas",
+    "emvco",
+    "emv-qr",
+    "qr-payment",
+    "vietnam",
+    "crc16"
+  ],
+  "license": "MIT",
+  "author": "Nguyen Thanh An",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thanhan92f1/vietqr-ts.git"
+  },
+  "bugs": "https://github.com/thanhan92f1/vietqr-ts/issues",
+  "homepage": "https://github.com/thanhan92f1/vietqr-ts#readme",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "smoke": "node scripts/smoke.mjs && node scripts/smoke.cjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.20.0",
+    "@types/node": "^20.17.0",
+    "@vitest/coverage-v8": "3.2.4",
+    "eslint": "^9.20.0",
+    "fast-check": "^3.23.0",
+    "prettier": "^3.4.0",
+    "tsup": "^8.5.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.30.0",
+    "vite": "^6.3.5",
+    "vitest": "3.2.4"
+  }
+}

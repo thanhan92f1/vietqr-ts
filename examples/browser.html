@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>vietqr-ts in the browser</title>
+  </head>
+  <body>
+    <pre id="out"></pre>
+    <!-- Build first (npm run build) or use the vietqr-<version>.min.js release asset. -->
+    <script src="../dist/bundle/vietqr.min.js"></script>
+    <script>
+      const payload = VietQR.encode({
+        bin: '970436',
+        accountNumber: '0123456789',
+        amount: 50000,
+        purpose: 'Ủng hộ quỹ lớp',
+      });
+      const result = VietQR.decode(payload);
+      document.getElementById('out').textContent =
+        payload + '\n\n' + JSON.stringify(result.data, null, 2);
+    </script>
+  </body>
+</html>
