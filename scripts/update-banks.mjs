@@ -56,7 +56,9 @@ function normalise(rows) {
   for (const bank of banks) {
     const key = bank.shortName.toLowerCase();
     if (seen.has(key)) {
-      notes.push(`warning: short name "${bank.shortName}" used by ${seen.get(key)} and ${bank.bin}`);
+      notes.push(
+        `warning: short name "${bank.shortName}" used by ${seen.get(key)} and ${bank.bin}`,
+      );
     }
     seen.set(key, bank.bin);
   }
@@ -74,7 +76,9 @@ function summarise(previous, banks) {
     } else {
       for (const key of Object.keys(bank)) {
         if (old[key] !== bank[key]) {
-          lines.push(`changed ${bin} ${key}: ${JSON.stringify(old[key])} -> ${JSON.stringify(bank[key])}`);
+          lines.push(
+            `changed ${bin} ${key}: ${JSON.stringify(old[key])} -> ${JSON.stringify(bank[key])}`,
+          );
         }
       }
     }
