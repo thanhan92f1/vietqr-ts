@@ -2,7 +2,15 @@ export { encode } from './encode.js';
 export { decode, validate } from './decode.js';
 export { crc16, crc16Hex } from './crc16.js';
 export { removeDiacritics, sanitizeText, isPrintableAscii } from './text.js';
-export { BANKS, findBank, findBankByShortName, type Bank } from './banks.js';
+export {
+  BANKS,
+  BANKS_RETRIEVED_AT,
+  BANKS_SOURCE,
+  findBank,
+  findBankByCode,
+  findBankByShortName,
+  type Bank,
+} from './banks.js';
 export { VietQRError, type VietQRErrorCode } from './errors.js';
 export { parseTlv, tlv, type TlvField, type TlvParseResult } from './tlv.js';
 export {

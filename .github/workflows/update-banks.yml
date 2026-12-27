@@ -1,0 +1,49 @@
+name: Update bank table
+
+on:
+  schedule:
+    - cron: "17 3 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install dev dependencies
+        run: npm install --no-audit --no-fund
+      - name: Regenerate src/banks-data.json from the public VietQR list
+        run: npm run update-banks | tee update-banks.log
+      - name: Make sure the regenerated table passes the tests
+        run: npm test
+      - name: Prepare the pull request body
+        run: |
+          {
+            echo "Regenerated \`src/banks-data.json\` from https://api.vietqr.io/v2/banks."
+            echo
+            echo '```'
+            cat update-banks.log
+            echo '```'
+            echo
+            echo "Pull requests opened with the workflow token do not start CI on their own:"
+            echo "close and reopen this pull request (or push to it) to run the checks, and add"
+            echo "a CHANGELOG entry before merging."
+          } > pr-body.md
+          rm update-banks.log
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: wip/update-banks
+          delete-branch: true
+          add-paths: |
+            src/banks-data.json
+            README.md
+          commit-message: Update the bank table from the public VietQR list
+          title: Update the bank table from the public VietQR list
+          body-path: pr-body.md

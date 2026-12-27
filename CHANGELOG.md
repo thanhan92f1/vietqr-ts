@@ -5,6 +5,26 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-27
+
+### Changed
+
+- The bank table is now generated from the public VietQR bank list
+  (https://api.vietqr.io/v2/banks) into `src/banks-data.json`. Compared with
+  0.1.0 this corrects 14 short names (for example 970422 is now `MBBank`,
+  970406 `Vikki`, 970414 `MBV`, 970454 `VietCapitalBank`), removes 970460,
+  which the source does not list, adds 21 entries (digital banks, foreign bank
+  branches and payment institutions) and replaces the English names with the
+  names published by the source.
+- `Bank` gains `code` and `swiftCode`.
+
+### Added
+
+- `findBankByCode()`, `BANKS_SOURCE` and `BANKS_RETRIEVED_AT`.
+- `npm run update-banks` and a monthly workflow that regenerates the table and
+  opens a pull request when the source changes.
+- Consistency tests for the bank table.
+
 ## [0.1.0] - 2026-12-27
 
 ### Added
@@ -20,4 +40,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   from public sources.
 - ESM, CommonJS and minified ESM/IIFE builds.
 
+[0.1.1]: https://github.com/thanhan92f1/vietqr-ts/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/thanhan92f1/vietqr-ts/releases/tag/v0.1.0
