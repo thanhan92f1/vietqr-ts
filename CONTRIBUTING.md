@@ -23,7 +23,8 @@ every check has to pass before a pull request is merged.
   strings taken from real accounts or from private sources.
 * Use documentation values in examples: `example.com` / `example.test`
   domains and obviously fake account numbers such as `0123456789`.
-* Bank table updates should cite a public source in the pull request.
+* Do not edit `src/banks-data.json` by hand: run `npm run update-banks`, which
+  regenerates it from the public VietQR list.
 * Add an entry under `## [Unreleased]` in `CHANGELOG.md`.
 
 ## Reporting bugs

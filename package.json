@@ -1,6 +1,6 @@
 {
   "name": "vietqr-ts",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Encode, decode and validate VietQR (EMVCo MPM, NAPAS 247) payment strings. Zero dependencies.",
   "keywords": [
     "vietqr",
@@ -52,7 +52,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "smoke": "node scripts/smoke.mjs && node scripts/smoke.cjs"
+    "smoke": "node scripts/smoke.mjs && node scripts/smoke.cjs",
+    "update-banks": "node scripts/update-banks.mjs && prettier --write src/banks-data.json"
   },
   "devDependencies": {
     "@eslint/js": "^9.20.0",

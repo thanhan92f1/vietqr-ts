@@ -13,6 +13,8 @@ export default tseslint.config(
         process: 'readonly',
         require: 'readonly',
         __dirname: 'readonly',
+        fetch: 'readonly',
+        URL: 'readonly',
       },
     },
     rules: { '@typescript-eslint/no-require-imports': 'off' },
