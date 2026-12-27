@@ -1,9 +1,14 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { decode, encode, isPrintableAscii, sanitizeText, type EncodeOptions } from '../src/index.js';
+import {
+  decode,
+  encode,
+  isPrintableAscii,
+  sanitizeText,
+  type EncodeOptions,
+} from '../src/index.js';
 
-const optionalText = (maxLength: number) =>
-  fc.option(fc.string({ maxLength }), { nil: undefined });
+const optionalText = (maxLength: number) => fc.option(fc.string({ maxLength }), { nil: undefined });
 
 const options: fc.Arbitrary<EncodeOptions> = fc.record(
   {

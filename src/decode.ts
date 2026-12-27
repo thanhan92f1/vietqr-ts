@@ -39,7 +39,9 @@ class IssueList {
   readonly items: Issue[] = [];
 
   add(severity: IssueSeverity, code: IssueCode, message: string, path?: string): void {
-    this.items.push(path === undefined ? { severity, code, message } : { severity, code, message, path });
+    this.items.push(
+      path === undefined ? { severity, code, message } : { severity, code, message, path },
+    );
   }
 }
 
@@ -94,7 +96,12 @@ export function decode(input: string): DecodeResult {
     }
     const n = Number(field.id);
     if (n >= 65 && n <= 79) {
-      issues.add('info', 'RESERVED_FIELD', `ID ${field.id} is reserved for future use by EMVCo`, field.id);
+      issues.add(
+        'info',
+        'RESERVED_FIELD',
+        `ID ${field.id} is reserved for future use by EMVCo`,
+        field.id,
+      );
     }
     if (isTemplateId(field.id)) {
       const result = parseTemplate(field);
@@ -192,10 +199,18 @@ function checkDuplicates(fields: readonly TlvField[], prefix: string, issues: Is
   }
 }
 
-function checkPayloadFormat(fields: readonly TlvField[], data: VietQRData, issues: IssueList): void {
+function checkPayloadFormat(
+  fields: readonly TlvField[],
+  data: VietQRData,
+  issues: IssueList,
+): void {
   const field = findField(fields, '00');
   if (!field) {
-    issues.add('error', 'MISSING_PAYLOAD_FORMAT', 'the payload format indicator (ID 00) is missing');
+    issues.add(
+      'error',
+      'MISSING_PAYLOAD_FORMAT',
+      'the payload format indicator (ID 00) is missing',
+    );
     return;
   }
   data.payloadFormatIndicator = field.value;
@@ -300,7 +315,12 @@ function checkMerchantAccount(
 
   const service = findField(children, '02');
   if (!service) {
-    issues.add('error', 'MISSING_SERVICE_CODE', 'the service code (sub-field 02) is missing', `${id}.02`);
+    issues.add(
+      'error',
+      'MISSING_SERVICE_CODE',
+      'the service code (sub-field 02) is missing',
+      `${id}.02`,
+    );
   } else {
     data.serviceCode = service.value;
     if (service.value === SERVICE_ACCOUNT) {

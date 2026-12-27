@@ -112,7 +112,12 @@ describe('encode', () => {
   });
 
   it('omits text fields that are empty after sanitising', () => {
-    const payload = encode({ bin: '970436', accountNumber: '1', purpose: ' 🎉 ', merchantName: '' });
+    const payload = encode({
+      bin: '970436',
+      accountNumber: '1',
+      purpose: ' 🎉 ',
+      merchantName: '',
+    });
     const ids = decode(payload).data.fields.map((f) => f.id);
     expect(ids).toEqual(['00', '01', '38', '53', '58', '63']);
   });

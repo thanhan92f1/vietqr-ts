@@ -156,18 +156,15 @@ describe('decode: malformed input', () => {
     expect(codes(decode(input).issues)).toEqual(expected);
   });
 
-  it.each([
-    ['hello'],
-    ['0002'],
-    ['00AB01'],
-    ['0002010102'],
-    ['https://example.com/pay?amount=1'],
-  ])('reports broken TLV in %j', (input) => {
-    const result = decode(input);
-    expect(result.valid).toBe(false);
-    expect(codes(result.issues)).toContain('MALFORMED_TLV');
-    expect(codes(result.issues)).toContain('MISSING_CRC');
-  });
+  it.each([['hello'], ['0002'], ['00AB01'], ['0002010102'], ['https://example.com/pay?amount=1']])(
+    'reports broken TLV in %j',
+    (input) => {
+      const result = decode(input);
+      expect(result.valid).toBe(false);
+      expect(codes(result.issues)).toContain('MALFORMED_TLV');
+      expect(codes(result.issues)).toContain('MISSING_CRC');
+    },
+  );
 
   it('still verifies the CRC when an inner part is unparseable', () => {
     const payload = withCrc(body() + '99');
@@ -275,9 +272,9 @@ describe('decode: malformed input', () => {
     expect(errors(decode(withCrc(body({ template: napas('97043', '1') }))).issues)).toEqual([
       'INVALID_BIN',
     ]);
-    expect(
-      errors(decode(withCrc(body({ template: napas('970436', '12-34') }))).issues),
-    ).toEqual(['INVALID_ACCOUNT']);
+    expect(errors(decode(withCrc(body({ template: napas('970436', '12-34') }))).issues)).toEqual([
+      'INVALID_ACCOUNT',
+    ]);
     expect(
       errors(decode(withCrc(body({ template: napas('970436', '1'.repeat(20)) }))).issues),
     ).toEqual(['INVALID_ACCOUNT']);
@@ -371,6 +368,8 @@ describe('decode: malformed input', () => {
   it('notes reserved IDs', () => {
     const result = decode(withCrc(body({ tail: obj('70', 'x') })));
     expect(result.valid).toBe(true);
-    expect(result.issues).toEqual([expect.objectContaining({ severity: 'info', code: 'RESERVED_FIELD' })]);
+    expect(result.issues).toEqual([
+      expect.objectContaining({ severity: 'info', code: 'RESERVED_FIELD' }),
+    ]);
   });
 });

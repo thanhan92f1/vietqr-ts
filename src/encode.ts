@@ -91,8 +91,18 @@ export function encode(options: EncodeOptions): string {
 
   const normalize = options.normalizeText ?? true;
   const additionalLimit = options.relaxLengths ? 99 - 4 : MAX_ADDITIONAL_FIELD;
-  const merchantName = cleanText(options.merchantName, 'merchantName', normalize, MAX_MERCHANT_NAME);
-  const merchantCity = cleanText(options.merchantCity, 'merchantCity', normalize, MAX_MERCHANT_CITY);
+  const merchantName = cleanText(
+    options.merchantName,
+    'merchantName',
+    normalize,
+    MAX_MERCHANT_NAME,
+  );
+  const merchantCity = cleanText(
+    options.merchantCity,
+    'merchantCity',
+    normalize,
+    MAX_MERCHANT_CITY,
+  );
 
   let additional = '';
   for (const key of ADDITIONAL_FIELDS) {
